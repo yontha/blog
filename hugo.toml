@@ -1,7 +1,6 @@
 baseURL = 'https://yontha.tr/blog/'
 locale = 'tr-tr'
 title = 'yontha — blog'
-theme = 'hugo-bearblog'
 
 [caches]
   [caches.images]

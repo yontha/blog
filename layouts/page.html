@@ -1,0 +1,8 @@
+{{ define "main" }}
+  <article>
+    <h1 class="post-title">{{ .Title }}</h1>
+    <p class="meta">{{ .Date | time.Format "02.01.2006" }} · {{ .ReadingTime }} dk okuma</p>
+    {{ .Content }}
+  </article>
+  <p class="back"><a href="{{ site.Home.RelPermalink }}">← Tüm yazılar</a></p>
+{{ end }}

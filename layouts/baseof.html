@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} — {{ site.Title }}{{ end }}</title>
+<meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ with .Summary }}{{ . | plainify | truncate 150 }}{{ else }}yontha’nın notları ve yazıları.{{ end }}{{ end }}">
+<link rel="icon" type="image/png" href="https://yontha.tr/icon1.png">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("yontha-theme")||""}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--ink:#eee;--soft:#999;--line:#2a2a2a;--code-bg:#111;--blue:#93a2ff;--on:#000}
+:root[data-theme=catppuccin]{color-scheme:dark;--bg:#1e1e2e;--ink:#cdd6f4;--soft:#a6adc8;--line:#45475a;--code-bg:#181825;--blue:#cba6f7;--on:#1e1e2e}
+:root[data-theme=rose]{color-scheme:dark;--bg:#191724;--ink:#e0def4;--soft:#908caa;--line:#403d52;--code-bg:#1f1d2e;--blue:#ebbcba;--on:#191724}
+:root[data-theme=amber]{color-scheme:dark;--bg:#1a1408;--ink:#ffe7b3;--soft:#c7a96b;--line:#4a3b17;--code-bg:#221a0a;--blue:#ffb000;--on:#1a1408}
+:root[data-theme=karanlik]{color-scheme:dark;--bg:#000;--ink:#eee;--soft:#999;--line:#2a2a2a;--code-bg:#111;--blue:#93a2ff;--on:#000}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Bricolage Grotesque",system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:48px 22px 48px}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:44px}
+header a{text-decoration:none}
+.brand{font-weight:800;font-size:1.35rem;letter-spacing:-.04em;color:var(--blue)}
+nav{display:flex;gap:16px;font-size:.95rem}
+nav a{color:var(--soft)}
+nav a:hover{color:var(--ink)}
+h1{margin:0 0 12px;font-size:clamp(2.4rem,9vw,3.6rem);line-height:1.05;font-weight:800;letter-spacing:-.04em;color:var(--blue)}
+h1.post-title{font-size:clamp(1.85rem,6vw,2.5rem);color:var(--ink)}
+h2{margin:40px 0 12px;font-size:1.35rem;font-weight:600}
+h3{margin:28px 0 8px;font-size:1.1rem;font-weight:600}
+p{margin:0 0 16px}
+a{color:var(--blue);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.soft{color:var(--soft);font-size:.95rem}
+.meta{color:var(--soft);font-size:.9rem;margin:0 0 28px}
+ul.posts{list-style:none;margin:24px 0 0;padding:0}
+ul.posts li{padding:14px 0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px}
+ul.posts li span{color:var(--soft);font-size:.9rem;white-space:nowrap}
+article img{max-width:100%;height:auto;border-radius:6px;border:1px solid var(--line)}
+article ul,article ol{padding-left:22px;margin:0 0 16px}
+article li{margin:4px 0}
+article blockquote{margin:20px 0;padding:2px 0 2px 16px;border-left:3px solid var(--line);color:var(--soft)}
+article hr{border:0;border-top:1px solid var(--line);margin:32px 0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:var(--code-bg);border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+pre{background:var(--code-bg);border:1px solid var(--line);border-radius:6px;padding:14px 16px;overflow-x:auto;margin:20px 0}
+pre code{border:0;padding:0;background:none;font-size:.86em;line-height:1.55}
+.back{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);font-size:.95rem}
+footer{margin-top:64px;padding-top:18px;border-top:1px solid var(--line);font-size:.9rem;color:var(--soft);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+footer select{font:inherit;color:var(--soft);background:var(--bg);border:0;border-radius:4px;padding:2px 4px;cursor:pointer}
+footer select:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <a class="brand" href="https://yontha.tr/">yontha</a>
+    <nav aria-label="Menü">
+      <a href="{{ site.Home.RelPermalink }}">yazılar</a>
+      <a href="https://yontha.tr/heybe/">heybe</a>
+    </nav>
+  </header>
+
+  {{ block "main" . }}{{ end }}
+
+  <footer>
+    <span>2026</span>
+    <label>Tema
+      <select id="theme">
+        <option value="karanlik">Karanlık</option>
+        <option value="catppuccin">Catppuccin</option>
+        <option value="rose">Rosé</option>
+        <option value="amber">Amber</option>
+      </select>
+    </label>
+  </footer>
+</main>
+<script>
+var theme = document.getElementById("theme");
+theme.value = document.documentElement.dataset.theme || "karanlik";
+if (theme.selectedIndex < 0) theme.value = "karanlik";
+theme.addEventListener("change", function () {
+  document.documentElement.dataset.theme = theme.value;
+  try { localStorage.setItem("yontha-theme", theme.value); } catch (e) {}
+});
+</script>
+</body>
+</html>

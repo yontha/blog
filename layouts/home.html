@@ -1,0 +1,17 @@
+{{ define "main" }}
+  <h1>blog</h1>
+  <p class="soft">Linux, küçük araçlar ve notlar.</p>
+  {{ $pages := site.RegularPages }}
+  {{ if $pages }}
+    <ul class="posts">
+      {{ range $pages }}
+        <li>
+          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+          <span>{{ .Date | time.Format "02.01.2006" }}</span>
+        </li>
+      {{ end }}
+    </ul>
+  {{ else }}
+    <p class="soft">Henüz yayınlanmış yazı yok.</p>
+  {{ end }}
+{{ end }}
